@@ -1,4 +1,23 @@
 {
   "version": 1,
-  "plugins": []
+  "plugins": [
+    {
+      "id": "web-traffic",
+      "name": "Web Traffic",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "rustrak": ">=0.34.0",
+          "url": "web-traffic-0.1.0.rtp",
+          "sha256": "07d4c0745c0b60ac5b46f5e0b8a3c6529758bfbfeb6baecf79cecb1841ab0a47"
+        }
+      ],
+      "description": "Privacy-first web traffic for Rustrak: visitors, pages, referrers and campaigns, without cookies.",
+      "author": "Rustrak",
+      "logo": {
+        "url": "web-traffic.svg",
+        "sha256": "6c8683b636b368f3eef7616e5d53fdb664987133a849ceea0b2dcb600d10ec54"
+      }
+    }
+  ]
 }
