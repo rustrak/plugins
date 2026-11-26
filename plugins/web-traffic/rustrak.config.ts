@@ -2,7 +2,7 @@ import { defineConfig } from '@rustrak/plugin';
 
 export default defineConfig({
   name: 'Web Traffic',
-  rustrak: '>=0.33.0',
+  rustrak: '>=0.34.0',
   permissions: {
     traffic: { scope: 'project', actions: ['read'] },
     // Visitors one by one (their day, their profile): more private than

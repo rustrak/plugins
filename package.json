@@ -5,5 +5,8 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test"
   },
+  "devDependencies": {
+    "@rustrak/plugin": "^0.34.0"
+  },
   "packageManager": "pnpm@12.21.0"
 }

@@ -13,11 +13,11 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: pnpm
+          node-version: 24
       - uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
           target: wasm32-wasip2
-      - run: pnpm install
+      # No lockfile until @rustrak/plugin is on npm.
+      - run: pnpm install --no-frozen-lockfile
       - run: pnpm test
       - run: pnpm build

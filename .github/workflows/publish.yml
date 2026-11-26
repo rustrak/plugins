@@ -1,0 +1,64 @@
+name: Publish
+
+# A plugin version merged to main is published: its package joins registry/,
+# the index is rewritten from every package there and signed. A version
+# already in registry/ is never rebuilt over, so a published package's bytes,
+# and the sha256 the index gives for them, never change.
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**"]
+  workflow_dispatch:
+
+concurrency: publish
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          target: wasm32-wasip2
+      - run: sudo apt-get install -y minisign
+      # No lockfile until @rustrak/plugin is on npm.
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm build
+
+      - name: Add new versions to registry/
+        run: |
+          for rtp in plugins/*/dist/*.rtp; do
+            if [ -e "registry/$(basename "$rtp")" ]; then
+              echo "$(basename "$rtp") is already published"
+            else
+              cp "$rtp" registry/
+              echo "publishing $(basename "$rtp")"
+            fi
+          done
+
+      - name: Write and sign the index
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+          MINISIGN_PASSWORD: ${{ secrets.MINISIGN_PASSWORD }}
+        run: |
+          pnpm exec rustrak-plugin index registry
+          if git diff --quiet -- registry && [ -z "$(git ls-files --others -- registry)" ]; then
+            echo "nothing new"; exit 0
+          fi
+          key=$(mktemp)
+          printf '%s\n' "$MINISIGN_SECRET_KEY" > "$key"
+          printf '%s' "$MINISIGN_PASSWORD" | minisign -S -s "$key" -m registry/index.json
+          rm -f "$key"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry
+          git commit -m "chore: publish to the registry"
+          git push
