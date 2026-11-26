@@ -1,7 +1,6 @@
 <div align="center">
 
-<!-- IMAGE: hero (rustrak-brand out/plugins-readme-v1/hero.png, 2000×1000) -->
-<!-- alt: "Plugins for Rustrak" -->
+<img width="2000" height="1000" alt="Plugins for Rustrak" src="https://github.com/user-attachments/assets/2562d50c-7939-4447-835f-e56d06d28650" />
 
 [![CI](https://github.com/rustrak/plugins/actions/workflows/ci.yml/badge.svg)](https://github.com/rustrak/plugins/actions/workflows/ci.yml)
 [![Publish](https://github.com/rustrak/plugins/actions/workflows/publish.yml/badge.svg)](https://github.com/rustrak/plugins/actions/workflows/publish.yml)
@@ -22,8 +21,7 @@ its own pages in the sidebar, its own settings and its own permissions, like
 any other part of Rustrak. There is no extra container to run and nothing to
 configure outside the dashboard.
 
-<!-- IMAGE: numbers (rustrak-brand out/plugins-readme-v1/numbers.png, 2000×700) -->
-<!-- alt: "One click to install, zero containers to add, every package signed" -->
+<img width="2000" height="700" alt="One click to install, zero containers to add, every package signed" src="https://github.com/user-attachments/assets/edcdea03-5950-4d99-8dad-aaba5e57174a" />
 
 ## Plugins
 
